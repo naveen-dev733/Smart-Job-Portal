@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Seeker Dashboard - Smart Job Portal</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar glass-nav sticky-top navbar-dark">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand font-heading fw-bold fs-3 text-white" href="/">
+        <i class="fas fa-brain-circuit me-2 gradient-text"></i>SmartJob<span class="gradient-text">AI</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-muted"><i class="fas fa-user-circle me-1 text-purple"></i> Candidate: <strong id="userNameDisplay" class="text-white">Alex</strong></span>
+        <button class="btn btn-sm btn-outline-danger" onclick="App.logout()"><i class="fas fa-sign-out-alt me-1"></i>Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      
+      <!-- Sidebar -->
+      <div class="col-md-3 col-lg-2 sidebar p-3">
+        <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+          <button class="nav-link nav-link-custom active" data-bs-toggle="pill" data-bs-target="#v-overview">
+            <i class="fas fa-chart-pie"></i> Dashboard Overview
+          </button>
+          <button class="nav-link nav-link-custom" data-bs-toggle="pill" data-bs-target="#v-recommendations">
+            <i class="fas fa-sparkles text-warning"></i> AI Recommendations
+          </button>
+          <button class="nav-link nav-link-custom" data-bs-toggle="pill" data-bs-target="#v-search">
+            <i class="fas fa-search"></i> Search & Apply Jobs
+          </button>
+          <button class="nav-link nav-link-custom" data-bs-toggle="pill" data-bs-target="#v-applications">
+            <i class="fas fa-file-invoice"></i> My Applications
+          </button>
+          <button class="nav-link nav-link-custom" data-bs-toggle="pill" data-bs-target="#v-extractor">
+            <i class="fas fa-magic text-info"></i> Resume Skill Extractor
+          </button>
+          <button class="nav-link nav-link-custom" data-bs-toggle="pill" data-bs-target="#v-profile">
+            <i class="fas fa-user-cog"></i> Profile & Resume
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <div class="col-md-9 col-lg-10 p-4">
+        
+        <div class="tab-content">
+          
+          <!-- OVERVIEW TAB -->
+          <div class="tab-pane fade show active" id="v-overview">
+            <h3 class="font-heading fw-bold text-white mb-4">Candidate Dashboard</h3>
+            
+            <!-- KPI Cards -->
+            <div class="row g-4 mb-5">
+              <div class="col-md-4">
+                <div class="glass-card p-4 d-flex align-items-center gap-3">
+                  <div class="rounded-circle p-3 bg-primary bg-opacity-25 text-primary border border-primary fs-3">
+                    <i class="fas fa-paper-plane"></i>
+                  </div>
+                  <div>
+                    <h3 id="statAppliedCount" class="fw-bold text-white mb-0">0</h3>
+                    <p class="text-muted mb-0 small">Submitted Applications</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="glass-card p-4 d-flex align-items-center gap-3">
+                  <div class="rounded-circle p-3 bg-purple bg-opacity-25 text-purple border border-purple fs-3">
+                    <i class="fas fa-bullseye"></i>
+                  </div>
+                  <div>
+                    <h3 id="statRecommendedCount" class="fw-bold text-white mb-0">0</h3>
+                    <p class="text-muted mb-0 small">AI Recommended Jobs</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="glass-card p-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted small">Profile Completion</span>
+                    <strong id="statProfileCompletion" class="text-success">85%</strong>
+                  </div>
+                  <div class="progress bg-dark" style="height: 10px;">
+                    <div id="profileProgressBar" class="progress-bar bg-success" style="width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Top AI Recommendations Teaser -->
+            <h4 class="font-heading fw-bold text-white mb-3"><i class="fas fa-sparkles text-warning me-2"></i>Top AI Recommended Jobs For You</h4>
+            <div class="row" id="recommendedJobsContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- AI RECOMMENDATIONS TAB -->
+          <div class="tab-pane fade" id="v-recommendations">
+            <h3 class="font-heading fw-bold text-white mb-3"><i class="fas fa-brain me-2 text-warning"></i>Smart Job Recommendation Engine</h3>
+            <p class="text-muted mb-4">Jobs dynamically matched based on your profile skills, experience, and domain alignment.</p>
+            <div class="row" id="recommendationsFullContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- SEARCH & APPLY TAB -->
+          <div class="tab-pane fade" id="v-search">
+            <h3 class="font-heading fw-bold text-white mb-4">Job Search & Filter</h3>
+            
+            <!-- Filters -->
+            <div class="glass-card p-4 mb-4">
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <input type="text" id="searchTitle" class="form-control form-control-glass" placeholder="Job Title or Skill e.g. Java">
+                </div>
+                <div class="col-md-3">
+                  <input type="text" id="searchLocation" class="form-control form-control-glass" placeholder="Location e.g. San Francisco">
+                </div>
+                <div class="col-md-3">
+                  <select id="searchJobType" class="form-select form-control-glass">
+                    <option value="">All Job Types</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Internship">Internship</option>
+                  </select>
+                </div>
+                <div class="col-md-2">
+                  <button id="btnSearchJobs" class="btn btn-primary-gradient w-100"><i class="fas fa-filter me-1"></i>Filter</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Job Cards Grid -->
+            <div class="row" id="allJobsContainer">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- MY APPLICATIONS TAB -->
+          <div class="tab-pane fade" id="v-applications">
+            <h3 class="font-heading fw-bold text-white mb-4">Application Status Tracker</h3>
+            <div class="glass-card p-4">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th>Job Title</th>
+                      <th>Company</th>
+                      <th>Applied Date</th>
+                      <th>AI Match Score</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="applicationsTableBody">
+                    <!-- Rendered via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- RESUME SKILL EXTRACTOR TAB -->
+          <div class="tab-pane fade" id="v-extractor">
+            <h3 class="font-heading fw-bold text-white mb-2"><i class="fas fa-wand-magic-sparkles text-info me-2"></i>AI Resume Skill Extraction Engine</h3>
+            <p class="text-muted mb-4">Paste raw text from your resume or CV. Our NLP parser will extract technical skills and automatically append them to your Candidate Profile.</p>
+            
+            <div class="glass-card p-4">
+              <div class="mb-3">
+                <label class="form-label text-white">Paste Resume Content / Text</label>
+                <textarea id="resumeTextInput" class="form-control form-control-glass" rows="8" 
+                          placeholder="Experienced Software Developer proficient in Java, Spring Boot, MySQL, REST API, Docker, and AWS..."></textarea>
+              </div>
+              <button id="btnExtractSkills" class="btn btn-primary-gradient py-2 px-4">
+                <i class="fas fa-cogs me-2"></i>Run AI Skill Extractor
+              </button>
+            </div>
+          </div>
+
+          <!-- PROFILE TAB -->
+          <div class="tab-pane fade" id="v-profile">
+            <h3 class="font-heading fw-bold text-white mb-4">Profile & Skill Tags</h3>
+            
+            <form id="seekerProfileForm" class="glass-card p-4">
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label text-white">Full Name</label>
+                  <input type="text" id="profFullName" class="form-control form-control-glass">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-white">Email</label>
+                  <input type="email" id="profEmail" class="form-control form-control-glass" readonly>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                  <label class="form-label text-white">Phone Number</label>
+                  <input type="text" id="profPhone" class="form-control form-control-glass">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label text-white">Location</label>
+                  <input type="text" id="profLocation" class="form-control form-control-glass">
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label text-white">Experience (Years)</label>
+                  <input type="number" id="profExperience" class="form-control form-control-glass" min="0">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-white">Education</label>
+                <input type="text" id="profEducation" class="form-control form-control-glass">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label text-white">Professional Summary</label>
+                <textarea id="profSummary" class="form-control form-control-glass" rows="3"></textarea>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label text-white">LinkedIn Profile URL</label>
+                  <input type="url" id="profLinkedIn" class="form-control form-control-glass">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label text-white">GitHub Profile URL</label>
+                  <input type="url" id="profGitHub" class="form-control form-control-glass">
+                </div>
+              </div>
+
+              <!-- Skills Tags -->
+              <div class="mb-4">
+                <label class="form-label text-white">Skills</label>
+                <div id="profileSkillsContainer" class="d-flex flex-wrap gap-2 p-3 bg-dark bg-opacity-50 rounded-3 mb-2 border border-secondary border-opacity-25">
+                  <!-- Skill Tags rendered here -->
+                </div>
+                
+                <div class="input-group" style="max-width: 400px;">
+                  <input type="text" id="newSkillInput" class="form-control form-control-glass" placeholder="Add a skill e.g. Docker">
+                  <button type="button" id="btnAddSkillTag" class="btn btn-glass">+ Add Skill</button>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary-gradient px-4">
+                <i class="fas fa-save me-2"></i>Save Profile
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI MATCH SCORE MODAL -->
+  <div class="modal fade" id="matchScoreModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-glass">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title font-heading fw-bold text-white" id="matchScoreTitle">AI Match Analysis</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center p-4">
+          <div class="mb-3">
+            <span class="display-4 fw-bold gradient-text" id="matchScorePercent">85%</span>
+            <p class="text-muted small mt-1">Calculated Profile Match Score</p>
+          </div>
+          <p id="matchScoreSummary" class="text-white small p-3 bg-dark bg-opacity-50 rounded-3 border border-secondary border-opacity-25 mb-4"></p>
+
+          <div class="text-start mb-3">
+            <h6 class="text-success font-heading"><i class="fas fa-check-circle me-1"></i>Matched Required Skills:</h6>
+            <div id="matchedSkillsContainer" class="d-flex flex-wrap gap-1"></div>
+          </div>
+
+          <div class="text-start">
+            <h6 class="text-danger font-heading"><i class="fas fa-exclamation-triangle me-1"></i>Missing Skills (Recommended for upskilling):</h6>
+            <div id="missingSkillsContainer" class="d-flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLY JOB MODAL -->
+  <div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-content-glass">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title font-heading fw-bold text-white">Apply for Position</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="applyJobId">
+          <p class="text-info font-weight-medium mb-3" id="applyJobTitleDisplay"></p>
+
+          <div class="mb-3">
+            <label class="form-label text-white">Attached Resume Document</label>
+            <input type="text" id="applyResumeUrl" class="form-control form-control-glass" value="my_resume.pdf">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label text-white">Cover Letter / Note to Recruiter</label>
+            <textarea id="applyCoverLetter" class="form-control form-control-glass" rows="4" placeholder="Highlight why you are an ideal candidate..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25">
+          <button type="button" class="btn btn-glass" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary-gradient" onclick="submitJobApplication()">Submit Application</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script src="/js/seeker.js"></script>
+</body>
+</html>

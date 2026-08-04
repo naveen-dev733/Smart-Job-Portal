@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Job Portal - AI Powered Career Platform</title>
+  
+  <!-- FontAwesome & Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg glass-nav fixed-top navbar-dark">
+    <div class="container">
+      <a class="navbar-brand font-heading fw-bold fs-3 text-white" href="/">
+        <i class="fas fa-brain-circuit me-2 gradient-text"></i>SmartJob<span class="gradient-text">AI</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-3">
+          <li class="nav-item"><a class="nav-link text-white" href="#featuredJobs">Explore Jobs</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#smartFeatures">AI Features</a></li>
+          <li class="nav-item"><a class="nav-link text-white" href="#topCompanies">Companies</a></li>
+          <li class="nav-item" id="navAuthButtons">
+            <a class="btn btn-glass me-2" href="/login.html">Sign In</a>
+            <a class="btn btn-primary-gradient" href="/login.html#register">Get Started</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="pt-5 mt-5 pb-5 position-relative">
+    <div class="container pt-5">
+      <div class="row align-items-center min-vh-75">
+        <div class="col-lg-7 text-start mb-5 mb-lg-0">
+          <span class="badge bg-purple bg-opacity-25 text-purple border border-purple px-3 py-2 rounded-pill mb-3">
+            <i class="fas fa-sparkles me-2"></i>Next-Gen AI Job Matching Engine
+          </span>
+          <h1 class="display-3 fw-bold text-white mb-3">
+            Discover Your Dream Role with <span class="gradient-text">Smart AI Precision</span>
+          </h1>
+          <p class="lead text-muted mb-4 fs-5">
+            Connect with top hiring tech recruiters using our AI Resume Extractor, Instant Match Scoring, and automated job recommendation algorithm.
+          </p>
+
+          <!-- Interactive Quick Search Bar -->
+          <div class="glass-card p-3 mb-4 shadow-lg">
+            <form id="heroSearchForm" class="row g-2 align-items-center" onsubmit="event.preventDefault(); window.location.href='/login.html';">
+              <div class="col-md-5">
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0 text-muted"><i class="fas fa-search"></i></span>
+                  <input type="text" class="form-control form-control-glass border-0" placeholder="Job title, skills, e.g. Java, Spring Boot">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0 text-muted"><i class="fas fa-map-marker-alt"></i></span>
+                  <input type="text" class="form-control form-control-glass border-0" placeholder="Location or Remote">
+                </div>
+              </div>
+              <div class="col-md-3">
+                <button type="submit" class="btn btn-primary-gradient w-100 py-2">
+                  <i class="fas fa-search me-1"></i>Search Jobs
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="row text-center g-3 pt-2">
+            <div class="col-4">
+              <h3 class="fw-bold text-white mb-0">1,500+</h3>
+              <p class="text-muted small">Active Openings</p>
+            </div>
+            <div class="col-4">
+              <h3 class="fw-bold text-white mb-0">450+</h3>
+              <p class="text-muted small">Verified Recruiters</p>
+            </div>
+            <div class="col-4">
+              <h3 class="fw-bold text-white mb-0">96%</h3>
+              <p class="text-muted small">AI Match Accuracy</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Dynamic Graphic Card -->
+        <div class="col-lg-5 text-center">
+          <div class="glass-card p-4 pulse-card position-relative">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="rounded-circle p-3 bg-purple bg-opacity-25 border border-purple">
+                <i class="fas fa-user-check text-purple fs-3"></i>
+              </div>
+              <div class="text-start">
+                <h6 class="text-white mb-0 font-heading fw-bold">Candidate Profile Matched</h6>
+                <small class="text-success fw-bold"><i class="fas fa-check-circle me-1"></i>92% Compatibility Score</small>
+              </div>
+            </div>
+
+            <div class="bg-dark bg-opacity-50 p-3 rounded-3 text-start mb-3 border border-secondary border-opacity-25">
+              <div class="d-flex justify-content-between mb-2">
+                <span class="text-muted small">Matched Technical Skills</span>
+                <span class="text-success small fw-bold">4 / 4 Skills</span>
+              </div>
+              <div class="d-flex flex-wrap gap-1">
+                <span class="skill-tag"><i class="fas fa-check me-1 text-success"></i>Java</span>
+                <span class="skill-tag"><i class="fas fa-check me-1 text-success"></i>Spring Boot</span>
+                <span class="skill-tag"><i class="fas fa-check me-1 text-success"></i>MySQL</span>
+                <span class="skill-tag"><i class="fas fa-check me-1 text-success"></i>REST API</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-info bg-opacity-10 rounded-3 border border-info border-opacity-25 text-start">
+              <small class="text-info font-weight-medium">
+                <i class="fas fa-robot me-1"></i> AI Recommendation: "Senior Java Developer at TechCorp Global"
+              </small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Smart Features Section -->
+  <section id="smartFeatures" class="py-5 bg-dark bg-opacity-40">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="display-5 font-heading fw-bold text-white mb-2">Powered by <span class="gradient-text">Smart AI Algorithms</span></h2>
+        <p class="text-muted">Experience smart career matching engineered for speed and precision.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 text-center">
+            <div class="rounded-circle d-inline-flex p-3 bg-primary bg-opacity-25 text-primary border border-primary mb-3">
+              <i class="fas fa-file-invoice fs-2"></i>
+            </div>
+            <h4 class="text-white font-heading mb-2">Resume Skill Extractor</h4>
+            <p class="text-muted">Upload or paste your resume text to instantly extract technical & soft skills using natural language keyword matching.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 text-center">
+            <div class="rounded-circle d-inline-flex p-3 bg-purple bg-opacity-25 text-purple border border-purple mb-3">
+              <i class="fas fa-bullseye fs-2"></i>
+            </div>
+            <h4 class="text-white font-heading mb-2">Smart Job Recommendation</h4>
+            <p class="text-muted">Receive personalized job recommendations ranked dynamically according to your candidate skills, experience, and location.</p>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="glass-card p-4 h-100 text-center">
+            <div class="rounded-circle d-inline-flex p-3 bg-emerald bg-opacity-25 text-emerald border border-emerald mb-3">
+              <i class="fas fa-chart-line fs-2"></i>
+            </div>
+            <h4 class="text-white font-heading mb-2">Match Score & Skill Gap</h4>
+            <p class="text-muted">Compare your candidate resume against job requirements to see exact match percentage, matched skills, and missing skill suggestions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-secondary border-opacity-25 text-center text-muted">
+    <div class="container">
+      <p class="mb-0">© 2026 Smart Job Portal. Built with Java, Spring Boot, MySQL, and Bootstrap 5.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = App.getUser();
+      if (user && App.getToken()) {
+        const navAuth = document.getElementById('navAuthButtons');
+        let dashboardUrl = '/seeker-dashboard.html';
+        if (user.role === 'ROLE_RECRUITER') dashboardUrl = '/recruiter-dashboard.html';
+        else if (user.role === 'ROLE_ADMIN') dashboardUrl = '/admin-dashboard.html';
+
+        navAuth.innerHTML = `
+          <a class="btn btn-primary-gradient" href="${dashboardUrl}">
+            <i class="fas fa-tachometer-alt me-1"></i>Go to Dashboard
+          </a>
+          <button class="btn btn-outline-danger ms-2" onclick="App.logout()">Logout</button>
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
